@@ -1,0 +1,1043 @@
+/*==================================================
+HVAC INTERACTIVE ACADEMY
+Electrical Lab v3.0
+==================================================*/
+
+
+/*==============================
+RESET
+==============================*/
+
+*{
+
+margin:0;
+
+padding:0;
+
+box-sizing:border-box;
+
+}
+
+
+body{
+
+background:#111827;
+
+font-family:Segoe UI,Arial,sans-serif;
+
+color:white;
+
+}
+
+
+/*==============================
+HEADER
+==============================*/
+
+header{
+
+height:75px;
+
+background:#0f172a;
+
+border-bottom:3px solid #00d4ff;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:0 35px;
+
+}
+
+
+.logo{
+
+font-size:30px;
+
+font-weight:bold;
+
+color:#00d4ff;
+
+}
+
+
+.version{
+
+font-size:18px;
+
+color:#cccccc;
+
+}
+
+
+/*==============================
+MAIN
+==============================*/
+
+main{
+
+width:95%;
+
+margin:25px auto;
+
+display:grid;
+
+grid-template-columns:1fr 1fr 1fr;
+
+gap:25px;
+
+}
+
+
+/*==============================
+PANEL
+==============================*/
+
+.panel{
+
+background:#1f2937;
+
+border-radius:20px;
+
+padding:25px;
+
+box-shadow:0 0 20px rgba(0,0,0,.4);
+
+border:1px solid rgba(255,255,255,.08);
+
+}
+
+
+.panel h2{
+
+text-align:center;
+
+color:#00d4ff;
+
+margin-bottom:25px;
+
+}
+
+
+/*==============================
+FOOTER
+==============================*/
+
+footer{
+
+height:60px;
+
+background:#0f172a;
+
+border-top:2px solid #00d4ff;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:0 30px;
+
+margin-top:25px;
+
+font-size:15px;
+
+color:#cfcfcf;
+
+}
+
+.footerLeft{
+
+color:#00d4ff;
+
+font-weight:bold;
+
+}
+
+.footerCenter{
+
+color:white;
+
+}
+
+.footerRight{
+
+color:#bbbbbb;
+
+}
+
+/*==================================================
+LEFT PANEL
+==================================================*/
+
+/*==============================
+BATTERY
+==============================*/
+
+.batterySection{
+
+    text-align:center;
+
+    margin-bottom:35px;
+
+}
+
+.batterySection h3{
+
+    margin-bottom:15px;
+
+    color:#00ff99;
+
+    font-size:24px;
+
+}
+
+.batteryBody{
+
+    width:260px;
+
+    height:40px;
+
+    margin:auto;
+
+    border:3px solid white;
+
+    border-radius:8px;
+
+    overflow:hidden;
+
+    background:#0f172a;
+
+    position:relative;
+
+}
+
+.batteryBody::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:-12px;
+
+    top:10px;
+
+    width:10px;
+
+    height:18px;
+
+    background:white;
+
+    border-radius:2px;
+
+}
+
+#batteryFill{
+
+    width:100%;
+
+    height:100%;
+
+    background:linear-gradient(90deg,#00ff66,#00cc55);
+
+    transition:.4s;
+
+}
+
+#batteryText{
+
+    margin-top:12px;
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    color:#00d4ff;
+
+}
+
+/*==============================
+CIRCUIT
+==============================*/
+
+.circuit{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:16px;
+
+    margin:35px 0;
+
+}
+
+/*==============================
+COMPONENT
+==============================*/
+
+.component{
+
+    font-size:55px;
+
+}
+
+.batteryIcon{
+
+    font-size:60px;
+
+}
+
+/*==============================
+WIRE
+==============================*/
+
+.wire{
+
+    width:65px;
+
+    height:6px;
+
+    background:#bdbdbd;
+
+    border-radius:20px;
+
+    transition:.3s;
+
+}
+
+/*==============================
+SWITCH
+==============================*/
+
+#power{
+
+    min-width:100px;
+
+    padding:12px 20px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#00c853;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+#power:hover{
+
+    transform:scale(1.05);
+
+}
+
+/*==============================
+BULB
+==============================*/
+
+#bulb{
+
+    font-size:75px;
+
+    filter:brightness(30%);
+
+    transition:.3s;
+
+}
+
+.bulbON{
+
+    filter:brightness(100%)
+           drop-shadow(0 0 12px yellow)
+           drop-shadow(0 0 25px gold);
+
+}
+
+.bulbOFF{
+
+    filter:brightness(25%);
+
+}
+
+/*==============================
+AMMETER
+==============================*/
+
+.ammeter{
+
+    text-align:center;
+
+}
+
+.meterIcon{
+
+    font-size:45px;
+
+}
+
+#ammeterValue{
+
+    margin-top:8px;
+
+    font-size:20px;
+
+    color:#00ff66;
+
+    font-family:Consolas,monospace;
+
+    font-weight:bold;
+
+}
+
+/*==============================
+DIGITAL VOLTMETER
+==============================*/
+
+.meterBox{
+
+    margin-top:25px;
+
+    text-align:center;
+
+}
+
+.meterTitle{
+
+    font-size:18px;
+
+    color:#00d4ff;
+
+    margin-bottom:12px;
+
+    font-weight:bold;
+
+}
+
+#voltageMeter{
+
+    width:220px;
+
+    margin:auto;
+
+    background:#081018;
+
+    color:#00ff66;
+
+    border:2px solid #00d4ff;
+
+    border-radius:10px;
+
+    padding:15px;
+
+    font-size:34px;
+
+    font-family:Consolas,monospace;
+
+    font-weight:bold;
+
+    box-shadow:0 0 15px rgba(0,212,255,.25);
+
+}
+
+/*==================================================
+CENTER PANEL
+==================================================*/
+
+/*==============================
+CONTROL GROUP
+==============================*/
+
+.controlGroup{
+
+    margin-bottom:30px;
+
+}
+
+.controlGroup label{
+
+    display:block;
+
+    margin-bottom:10px;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    color:#ffffff;
+
+}
+
+/*==============================
+SLIDER
+==============================*/
+
+.controlGroup input[type=range]{
+
+    width:100%;
+
+    height:10px;
+
+    -webkit-appearance:none;
+
+    appearance:none;
+
+    background:#374151;
+
+    border-radius:20px;
+
+    outline:none;
+
+}
+
+.controlGroup input[type=range]::-webkit-slider-thumb{
+
+    -webkit-appearance:none;
+
+    width:22px;
+
+    height:22px;
+
+    border-radius:50%;
+
+    background:#00d4ff;
+
+    border:3px solid white;
+
+    cursor:pointer;
+
+    box-shadow:0 0 12px #00d4ff;
+
+}
+
+.controlGroup input[type=range]::-moz-range-thumb{
+
+    width:22px;
+
+    height:22px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#00d4ff;
+
+    cursor:pointer;
+
+}
+
+/*==============================
+DISPLAY BOX
+==============================*/
+
+.displayBox{
+
+    margin-top:12px;
+
+}
+
+.displayBox span{
+
+    display:block;
+
+    text-align:center;
+
+    background:#081018;
+
+    color:#00ff66;
+
+    border:2px solid #00d4ff;
+
+    border-radius:10px;
+
+    padding:12px;
+
+    font-size:28px;
+
+    font-family:Consolas,monospace;
+
+    font-weight:bold;
+
+}
+
+/*==============================
+FORMULA CARD
+==============================*/
+
+.formulaCard{
+
+    margin-top:35px;
+
+    background:#111827;
+
+    border:2px solid #00d4ff;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    box-shadow:0 0 15px rgba(0,212,255,.20);
+
+}
+
+.formulaCard h3{
+
+    color:#00d4ff;
+
+    text-align:center;
+
+    margin-bottom:15px;
+
+}
+
+#formula{
+
+    text-align:center;
+
+    color:#ffe066;
+
+    font-size:24px;
+
+    line-height:1.8;
+
+    font-family:Consolas,monospace;
+
+    font-weight:bold;
+
+}
+
+/*==============================
+INFO CARD
+==============================*/
+
+.infoCard{
+
+    margin-top:25px;
+
+    background:#111827;
+
+    border:2px solid #3949ab;
+
+    border-radius:15px;
+
+    padding:18px;
+
+}
+
+.infoCard h3{
+
+    color:#00d4ff;
+
+    margin-bottom:15px;
+
+    text-align:center;
+
+}
+
+.infoCard p{
+
+    text-align:center;
+
+    line-height:1.8;
+
+    font-size:18px;
+
+}
+
+/*==================================================
+RIGHT PANEL
+==================================================*/
+
+/*==============================
+METER CARD
+==============================*/
+
+.meterCard{
+
+    background:#111827;
+
+    border:2px solid #00d4ff;
+
+    border-radius:15px;
+
+    padding:18px;
+
+    margin-bottom:18px;
+
+    box-shadow:0 0 15px rgba(0,212,255,.15);
+
+    transition:.3s;
+
+}
+
+.meterCard:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 0 25px rgba(0,212,255,.35);
+
+}
+
+/*==============================
+METER TITLE
+==============================*/
+
+.meterCard .meterTitle{
+
+    text-align:center;
+
+    color:#00d4ff;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    margin-bottom:12px;
+
+    letter-spacing:1px;
+
+}
+
+/*==============================
+LCD DISPLAY
+==============================*/
+
+#current,
+#digitalVoltage,
+#powerValue,
+#temperature,
+#batteryStatus,
+#status{
+
+    display:block;
+
+    background:#081018;
+
+    color:#00ff66;
+
+    border:2px solid #00ff66;
+
+    border-radius:8px;
+
+    padding:14px;
+
+    text-align:center;
+
+    font-size:30px;
+
+    font-family:Consolas,monospace;
+
+    font-weight:bold;
+
+    box-shadow:
+        inset 0 0 10px rgba(0,255,120,.15),
+        0 0 12px rgba(0,255,120,.15);
+
+}
+
+/*==============================
+AI TEACHER
+==============================*/
+
+.teacherCard{
+
+    margin-top:20px;
+
+    background:#111827;
+
+    border:2px solid #00d4ff;
+
+    border-radius:15px;
+
+    padding:18px;
+
+    box-shadow:0 0 15px rgba(0,212,255,.15);
+
+}
+
+.teacherCard h3{
+
+    text-align:center;
+
+    color:#00d4ff;
+
+    margin-bottom:15px;
+
+    font-size:24px;
+
+}
+
+#teacher{
+
+    background:#081018;
+
+    border-left:5px solid #00d4ff;
+
+    border-radius:10px;
+
+    padding:15px;
+
+    color:white;
+
+    font-size:17px;
+
+    line-height:1.8;
+
+}
+
+/*==============================
+STATUS COLORS
+==============================*/
+
+.safe{
+
+    color:#00ff66 !important;
+
+}
+
+.warning{
+
+    color:#ffb300 !important;
+
+}
+
+.danger{
+
+    color:#ff4444 !important;
+
+}
+
+/*==============================
+CARD ANIMATION
+==============================*/
+
+.meterCard,
+.teacherCard{
+
+    transition:.3s;
+
+}
+
+/*==================================================
+ANIMATION
+==================================================*/
+
+/* Bulb Glow Animation */
+
+@keyframes bulbGlow{
+
+0%{
+
+transform:scale(1);
+
+}
+
+50%{
+
+transform:scale(1.08);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+
+.bulbON{
+
+animation:bulbGlow 1s infinite;
+
+}
+
+
+/* Battery Animation */
+
+#batteryFill{
+
+transition:width .5s ease;
+
+}
+
+
+/* Wire Animation */
+
+.wire{
+
+transition:
+background .3s,
+box-shadow .3s;
+
+}
+
+.wire.active{
+
+box-shadow:0 0 10px #00ff66;
+
+}
+
+
+/* Meter Animation */
+
+#current,
+#digitalVoltage,
+#powerValue,
+#temperature,
+#batteryStatus,
+#status,
+#voltageMeter,
+#ammeterValue{
+
+transition:.3s;
+
+}
+
+
+/*==================================================
+BUTTON
+==================================================*/
+
+button{
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+}
+
+button:active{
+
+transform:scale(.95);
+
+}
+
+
+/*==================================================
+SCROLLBAR
+==================================================*/
+
+::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#111827;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#00d4ff;
+
+border-radius:20px;
+
+}
+
+
+/*==================================================
+RESPONSIVE
+==================================================*/
+
+@media(max-width:1100px){
+
+main{
+
+grid-template-columns:1fr;
+
+}
+
+footer{
+
+flex-direction:column;
+
+gap:12px;
+
+height:auto;
+
+padding:20px;
+
+}
+
+.panel{
+
+margin-bottom:20px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+header{
+
+flex-direction:column;
+
+height:auto;
+
+padding:20px;
+
+gap:10px;
+
+}
+
+.logo{
+
+font-size:24px;
+
+text-align:center;
+
+}
+
+.version{
+
+font-size:16px;
+
+}
+
+#bulb{
+
+font-size:60px;
+
+}
+
+.wire{
+
+width:40px;
+
+}
+
+.batteryBody{
+
+width:200px;
+
+}
+
+}
+
+
+/*==================================================
+END OF FILE
+==================================================*/

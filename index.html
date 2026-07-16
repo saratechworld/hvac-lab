@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>HVAC Interactive Academy v3.0</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!--==============================
+HEADER
+===============================-->
+
+<header>
+
+<div class="logo">
+
+⚡ HVAC INTERACTIVE ACADEMY
+
+</div>
+
+<div class="version">
+
+Electrical Lab v3.0
+
+</div>
+
+</header>
+
+<!--==============================
+MAIN
+===============================-->
+
+<main>
+
+<!--==============================
+LEFT PANEL
+===============================-->
+
+<section class="panel leftPanel">
+
+    <h2>⚡ Electrical Circuit</h2>
+
+<!--==============================
+BATTERY
+===============================-->
+
+<div class="batterySection">
+
+    <h3>🔋 Battery</h3>
+
+    <div class="batteryBody">
+
+        <div id="batteryFill"></div>
+
+    </div>
+
+    <div id="batteryText">
+
+        100%
+
+    </div>
+
+</div>
+
+<!--==============================
+CIRCUIT
+===============================-->
+
+<div class="circuit">
+
+    <!-- Battery -->
+
+    <div class="component batteryIcon">
+
+        🔋
+
+    </div>
+
+    <div class="wire" id="wire1"></div>
+
+    <!-- Switch -->
+
+    <button id="power">
+
+        🟢 ON
+
+    </button>
+
+    <div class="wire" id="wire2"></div>
+
+    <!-- Bulb -->
+
+    <div id="bulb">
+
+        💡
+
+    </div>
+
+    <div class="wire" id="wire3"></div>
+
+    <!-- Ammeter -->
+
+    <div class="ammeter">
+
+        <div class="meterIcon">
+
+            📟
+
+        </div>
+
+        <div id="ammeterValue">
+
+            4.00 A
+
+        </div>
+
+    </div>
+
+</div>
+
+<!--==============================
+DIGITAL VOLTMETER
+===============================-->
+
+<div class="meterBox">
+
+    <div class="meterTitle">
+
+        📟 DIGITAL VOLTMETER
+
+    </div>
+
+    <div id="voltageMeter">
+
+        220.0 V
+
+    </div>
+
+</div>
+
+</section>
+
+<!--==============================
+CENTER PANEL
+===============================-->
+
+<section class="panel centerPanel">
+
+    <h2>🎛 Control Panel</h2>
+
+<!--==============================
+VOLTAGE
+===============================-->
+
+<div class="controlGroup">
+
+    <label for="voltage">
+
+        ⚡ Voltage (V)
+
+    </label>
+
+    <input
+    type="range"
+    id="voltage"
+    min="0"
+    max="240"
+    value="220">
+
+    <div class="displayBox">
+
+        <span id="voltageValue">
+
+            220 Volt
+
+        </span>
+
+    </div>
+
+</div>
+
+<!--==============================
+RESISTANCE
+===============================-->
+
+<div class="controlGroup">
+
+    <label for="resistance">
+
+        🛡 Resistance (Ω)
+
+    </label>
+
+    <input
+    type="range"
+    id="resistance"
+    min="1"
+    max="100"
+    value="55">
+
+    <div class="displayBox">
+
+        <span id="resistanceValue">
+
+            55 Ohm
+
+        </span>
+
+    </div>
+
+</div>
+
+<!--==============================
+BATTERY
+===============================-->
+
+<div class="controlGroup">
+
+    <label for="batterySlider">
+
+        🔋 Battery Level (%)
+
+    </label>
+
+    <input
+    type="range"
+    id="batterySlider"
+    min="0"
+    max="100"
+    value="100">
+
+    <div class="displayBox">
+
+        <span id="batteryValue">
+
+            100%
+
+        </span>
+
+    </div>
+
+</div>
+
+<!--==============================
+LIVE FORMULA
+===============================-->
+
+<div class="formulaCard">
+
+    <h3>📐 Live Formula</h3>
+
+    <div id="formula">
+
+        I = V ÷ R
+
+        <br><br>
+
+        220 ÷ 55
+
+        <br><br>
+
+        = 4.00 A
+
+    </div>
+
+</div>
+
+<!--==============================
+OHM'S LAW
+===============================-->
+
+<div class="infoCard">
+
+    <h3>📘 Ohm's Law</h3>
+
+    <p>
+
+        V = I × R
+
+    </p>
+
+    <p>
+
+        I = V ÷ R
+
+    </p>
+
+    <p>
+
+        R = V ÷ I
+
+    </p>
+
+    <br>
+
+    <p>
+
+        Power = V × I
+
+    </p>
+
+</div>
+
+</section>
+
+<!--==============================
+RIGHT PANEL
+===============================-->
+
+<section class="panel rightPanel">
+
+    <h2>📟 Digital Instruments</h2>
+
+<!--==============================
+CURRENT METER
+===============================-->
+
+<div class="meterCard">
+
+    <div class="meterTitle">
+
+        ⚡ CURRENT
+
+    </div>
+
+    <div id="current">
+
+        4.00 A
+
+    </div>
+
+</div>
+
+<!--==============================
+VOLTAGE METER
+===============================-->
+
+<div class="meterCard">
+
+    <div class="meterTitle">
+
+        📟 VOLTMETER
+
+    </div>
+
+    <div id="digitalVoltage">
+
+        220.0 V
+
+    </div>
+
+</div>
+
+<!--==============================
+POWER METER
+===============================-->
+
+<div class="meterCard">
+
+    <div class="meterTitle">
+
+        ⚡ POWER
+
+    </div>
+
+    <div id="powerValue">
+
+        880 W
+
+    </div>
+
+</div>
+
+<!--==============================
+TEMPERATURE
+===============================-->
+
+<div class="meterCard">
+
+    <div class="meterTitle">
+
+        🌡 TEMPERATURE
+
+    </div>
+
+    <div id="temperature">
+
+        35°C
+
+    </div>
+
+</div>
+
+<!--==============================
+BATTERY STATUS
+===============================-->
+
+<div class="meterCard">
+
+    <div class="meterTitle">
+
+        🔋 BATTERY
+
+    </div>
+
+    <div id="batteryStatus">
+
+        100%
+
+    </div>
+
+</div>
+
+<!--==============================
+SYSTEM STATUS
+===============================-->
+
+<div class="meterCard">
+
+    <div class="meterTitle">
+
+        🟢 SYSTEM STATUS
+
+    </div>
+
+    <div id="status">
+
+        SAFE
+
+    </div>
+
+</div>
+
+<!--==============================
+AI TEACHER
+===============================-->
+
+<div class="teacherCard">
+
+    <h3>
+
+        🤖 AI Teacher
+
+    </h3>
+
+    <div id="teacher">
+
+        Welcome to HVAC Interactive Academy.
+
+        <br><br>
+
+        Move the sliders to understand
+
+        Ohm's Law interactively.
+
+    </div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<div class="footerLeft">
+
+⚡ HVAC Interactive Academy
+
+</div>
+
+<div class="footerCenter">
+
+Learn • Practice • Master
+
+</div>
+
+<div class="footerRight">
+
+Electrical Lab Simulator v3.0
+
+</div>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
+
